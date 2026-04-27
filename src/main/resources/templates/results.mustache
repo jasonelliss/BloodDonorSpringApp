@@ -1,0 +1,33 @@
+{{>header}}  <!--insert the text of the header file-->
+
+<div id="result-container">  <!--div is a box-->
+    <h2>Results</h2>  <!--header-->
+
+    <p>Thanks for your interest in donating blood, {{donor.firstName}}</p>
+
+    <h3>Your Data</h3>  <!--smaller header-->
+
+    <p>Age: {{donor.age}}</p>
+    <p>Weight: {{donor.weight}}</p>
+
+    <h3>Your results</h3>  <!--smaller header-->
+
+    <p>{{resultMessage}}</p>  <!--display result message-->
+
+<!--display ineligible reasons if there are any-->
+    <ul>  <!--ul is used to create bullet points-->
+    {{#ineligibleReasons}}
+        <li>{{.}}</li>  <!--li is a list statement, kind of like a loop-->
+    {{/ineligibleReasons}}
+    </ul>
+
+    {{^ineligibleReasons}}  <!--if there are no ineligible reasons, carrot symbol is "else"-->
+    <a href="https://www.mbc.org/donate-blood/donor-eligibility/">Continue checking eligibility</a>  <!--link to blood donor webpage-->
+    {{/ineligibleReasons}}
+</div>  <!--end the div at the end of what you want in your box-->
+
+<div id="navigation">
+    <a href="/">Return to the home page</a>  <!--returns to the homepage-->
+</div>
+
+{{>footer}}  <!--insert the footer-->

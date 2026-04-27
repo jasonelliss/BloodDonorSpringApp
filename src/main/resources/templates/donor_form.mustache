@@ -1,0 +1,37 @@
+{{>header}}  <!--insert the text of the header file-->
+
+<h2>Blood Donor Eligibility Check</h2>
+
+<form method="POST" action="/submitDonorForm">  <!--creating a form element to contain all the inputs-->
+    <!--the action tells the browser what page to request when it submits-->
+
+    <label for="firstName">First name</label>  <!--having labels associated with the inputs helps with accessibility
+    you can associate by adding an id to the input and adding for=id to the label-->
+    <input id="firstName" type="text" name="firstName"
+           {{#donor.firstName}}value="{{donor.firstName}}"{{/donor.firstName}}>  <!--creating an input, type name and value needed
+            the value is the object.variable name from the controller-->
+            <!--{#} acts like an if-statement, if there is a donor's first name-->
+
+    {{#validationErrorMap.firstName}}  <!--if there is a validation error map for name, display it-->
+        <div class="error">{{.}}</div>  <!--you can shortcut . if within an if statement-->
+    {{/validationErrorMap.firstName}}
+
+    <label for="age">Age in years</label>
+    <input id="age" type="number" name="age" value="{{donor.age}}">  <!--int values do not need if statements-->
+
+    {{#validationErrorMap.age}}  <!--if there is a validation error map for age, display it-->
+        <div class="error">{{.}}</div>
+    {{/validationErrorMap.age}}
+
+    <label for="weight">Weight in pounds</label>
+    <input id="weight" type="number" name="weight" value="{{donor.weight}}">
+
+    {{#validationErrorMap.weight}}  <!--if there is a validation error map for weight, display it-->
+        <div class="error">{{.}}</div>
+    {{/validationErrorMap.weight}}
+
+    <button type="submit">Check eligibility</button>  <!--this is a button-->
+
+</form>
+
+{{>footer}}  <!--insert the footer-->
